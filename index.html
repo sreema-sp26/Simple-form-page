@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Simple Contact Form</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="form-container">
+    <h2>Contact Us</h2>
+
+    <form id="contactForm">
+        <div class="input-group">
+            <label for="name">Name</label>
+            <input type="text" id="name" placeholder="Enter your name" required>
+        </div>
+
+        <div class="input-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" placeholder="Enter your email" required>
+        </div>
+
+        <div class="input-group">
+            <label for="message">Message</label>
+            <textarea id="message" rows="4" placeholder="Enter your message" required></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn">Submit</button>
+    </form>
+
+    <div id="successMessage" class="success-message">Thank you! Your message has been sent.</div>
+    <div id="errorMessage" class="error-message">Please fill in all fields correctly.</div>
+</div>
+
+<script>
+document.getElementById('contactForm').addEventListener('submit', function(event) {
+    event.preventDefault();
+    const name = document.getElementById('name').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const message = document.getElementById('message').value.trim();
+    const successMsg = document.getElementById('successMessage');
+    const errorMsg = document.getElementById('errorMessage');
+    const submitBtn = document.getElementById('submitBtn');
+
+    successMsg.style.display = 'none';
+    errorMsg.style.display = 'none';
+
+    if (name && email && message && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+        // Simulate form submission
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Sending...';
+        setTimeout(() => {
+            successMsg.style.display = 'block';
+            submitBtn.disabled = false;
+            submitBtn.textContent = 'Submit';
+            document.getElementById('contactForm').reset();
+        }, 2000);
+    } else {
+        errorMsg.style.display = 'block';
+    }
+});
+</script>
+
+</body>
+</html>
